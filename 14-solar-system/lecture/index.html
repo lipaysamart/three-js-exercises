@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>14 - Solar System (答案)</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body { overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+
+      #speed-control {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(10, 10, 30, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 12px;
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #ccc;
+        font-size: 14px;
+        z-index: 10;
+      }
+      #speed-slider {
+        width: 160px;
+        accent-color: #44aa88;
+      }
+      #speed-label {
+        min-width: 36px;
+        text-align: center;
+        color: #44aa88;
+        font-weight: 600;
+      }
+
+      #info-panel {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        background: rgba(10, 10, 30, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 12px;
+        padding: 16px 20px;
+        color: #ccc;
+        font-size: 14px;
+        min-width: 180px;
+        display: none;
+        z-index: 10;
+      }
+      #info-panel h3 {
+        color: #44aa88;
+        margin-bottom: 8px;
+        font-size: 16px;
+      }
+      #info-panel p {
+        margin: 4px 0;
+      }
+    </style>
+
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/"
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <div id="speed-control">
+      <span>⏱ 速度</span>
+      <input type="range" id="speed-slider" min="0" max="4" step="1" value="2" />
+      <span id="speed-label">1×</span>
+    </div>
+    <div id="info-panel">
+      <h3 id="info-name"></h3>
+      <p id="info-type"></p>
+      <p id="info-desc"></p>
+    </div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
